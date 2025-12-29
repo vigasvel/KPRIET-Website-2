@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KPRIET | Advanced Animated Webpage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="image/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --neon:#7c7cff;
+  --pink:#f472b6;
+  --dark-bg:#020617;
+  --dark-bg2:#0f172a;
+}
+
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,sans-serif;
+  background:radial-gradient(circle at top,var(--dark-bg2),var(--dark-bg));
+  color:#e5e7eb;
+  overflow-x:hidden;
+  transition:background .5s,color .5s;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:16px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(18px);
+  background:rgba(15,23,42,.7);
+  z-index:1000;
+}
+nav span{
+  font-size:22px;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--neon),var(--pink));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+nav a{
+  margin-left:26px;
+  color:#e5e7eb;
+  text-decoration:none;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--neon);
+  transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+/* Theme button */
+#themeToggle{
+  margin-left:20px;
+  background:transparent;
+  border:2px solid var(--neon);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* ================= HERO ================= */
+header{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:110px 20px;
+}
+header h1{
+  font-size:4.2rem;
+  font-weight:800;
+  background:linear-gradient(90deg,#fff,var(--neon),var(--pink));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:float 5s ease-in-out infinite;
+}
+header p{
+  margin-top:18px;
+  max-width:900px;
+  font-size:1.25rem;
+  opacity:.85;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+/* ================= SECTION SPACING ================= */
+section{
+  padding:70px 10%;
+}
+
+/* ================= TITLES ================= */
+h2{
+  font-size:2.6rem;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,var(--neon),var(--pink));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero-img img{
+  width:100%;
+  border-radius:36px;
+  box-shadow:0 60px 120px rgba(0,0,0,.7);
+  animation:slowZoom 18s ease-in-out infinite;
+}
+@keyframes slowZoom{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+/* ================= ABOUT ================= */
+.about p{
+  max-width:900px;
+  font-size:1.1rem;
+  line-height:1.85;
+  opacity:.9;
+}
+
+/* ================= COURSES ================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+.card{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:36px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  transition:.5s;
+  animation:pulseGlow 6s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 30px 80px rgba(124,124,255,.4)}
+  50%{box-shadow:0 40px 120px rgba(124,124,255,.8)}
+}
+.card:hover{
+  transform:translateY(-14px) scale(1.04);
+}
+.card h3{margin:12px 0}
+.card p{font-size:14px;opacity:.85}
+.card a{
+  display:inline-block;
+  margin-top:16px;
+  padding:10px 26px;
+  border-radius:30px;
+  background:linear-gradient(90deg,var(--neon),var(--pink));
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  position:relative;
+  overflow:hidden;
+}
+.card a:active{transform:scale(.92)}
+.card a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,.4);
+  opacity:0;
+  transition:.4s;
+}
+.card a:active::after{opacity:1}
+
+/* ================= VIDEO ================= */
+iframe{
+  width:100%;
+  height:420px;
+  border-radius:30px;
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  padding:40px;
+  text-align:center;
+  opacity:.7;
+  font-size:14px;
+}
+
+/* ================= LIGHT MODE ================= */
+body.light{
+  background:#f4f7fb;
+  color:#111827;
+}
+body.light nav{
+  background:rgba(255,255,255,.85);
+}
+body.light nav a{
+  color:#111827;
+}
+body.light .card{
+  background:#ffffff;
+  color:#111827;
+}
+body.light footer{
+  background:#e5e7eb;
+  color:#111827;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <span>KPRIET</span>
+  <div>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#tour">Campus</a>
+    <button id="themeToggle">🌙</button>
+  </div>
+</nav>
+
+<header>
+  <div>
+    <h1>Shaping Future-Ready Professionals</h1>
+    <p>
+      KPR Institute of Engineering and Technology focuses on innovation,
+      industry-aligned education, and holistic student development.
+    </p>
+  </div>
+</header>
+
+<section class="hero-img">
+  <img src="image/kpr.jpg" alt="KPRIET Campus">
+</section>
+
+<section class="about" id="about">
+<h2>Why Choose KPRIET?</h2>
+<p>
+  KPRIET emphasizes experiential learning, research exposure,
+  and strong industry collaboration. Students gain academic excellence
+  along with professional and leadership skills.
+</p>
+</section>
+
+<section id="courses">
+<h2>Academic Programmes</h2>
+
+<div class="grid">
+  <div class="card"><h3>💻 CSE – B.E</h3><p>Software, algorithms, cloud & full-stack engineering.</p><a href="https://www.kpriet.ac.in/computer-science-engineering">Explore</a></div>
+  <div class="card"><h3>🤖 AI & DS – B.Tech</h3><p>AI, ML and advanced data analytics.</p><a href="https://www.kpriet.ac.in/artificial-intelligence-and-data-science">Explore</a></div>
+  <div class="card"><h3>📡 ECE – B.E</h3><p>Communication, embedded systems & VLSI.</p><a href="https://www.kpriet.ac.in/electronics-and-communications-engineering">Explore</a></div>
+  <div class="card"><h3>⚙️ MECH – B.E</h3><p>Design, manufacturing and thermal sciences.</p><a href="https://www.kpriet.ac.in/mechanical-engineering">Explore</a></div>
+  <div class="card"><h3>🏗️ CIVIL – B.E</h3><p>Structural engineering & sustainable infrastructure.</p><a href="https://www.kpriet.ac.in/civil-engineering">Explore</a></div>
+  <div class="card"><h3>📊 MBA – PG</h3><p>Leadership, strategy, finance & entrepreneurship.</p><a href="https://www.kpriet.ac.in/mba">Explore</a></div>
+</div>
+</section>
+
+<section id="tour">
+<h2>Campus Tour</h2>
+<iframe src="https://www.youtube.com/embed/L41JSCcQ2Z0" allowfullscreen></iframe>
+</section>
+
+<footer>
+© 2025 KPRIET | Advanced Animated Web Interface | Designed by Vikas
+</footer>
+
+<script>
+const toggleBtn=document.getElementById("themeToggle");
+
+/* Load saved theme */
+if(localStorage.getItem("theme")==="light"){
+  document.body.classList.add("light");
+  toggleBtn.innerText="🌞";
+}
+
+/* Toggle */
+toggleBtn.addEventListener("click",()=>{
+  document.body.classList.toggle("light");
+  const light=document.body.classList.contains("light");
+  toggleBtn.innerText=light?"🌞":"🌙";
+  localStorage.setItem("theme",light?"light":"dark");
+});
+</script>
+
+</body>
+</html>
